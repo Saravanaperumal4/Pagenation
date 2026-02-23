@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pagination</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: skyblue;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+h2 {
+    color: #333;
+}
+
+.form-container {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+     margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.form-row label {
+    width: 70px;
+    font-weight: bold;
+}
+
+.form-row input {
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.add-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #45a049;
+}
+
+table {
+    border-collapse: collapse;
+    width: 400px;
+    background: white;
+    box-shadow: black;
+}
+
+th {
+    background: #4CAF50;
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.pagination {
+    margin-top: 10px;
+}
+
+.pagination button {
+    padding: 6px 12px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pagination button:hover {
+    background: #45a049;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Table Pagination</h2>
+
+<div class="form-container">
+
+    <div class="form-row">
+        <label>Name:</label>
+        <input type="text" id="name">
+    </div>
+
+    <div class="form-row">
+        <label>Age:</label>
+        <input type="number" id="age">
+    </div>
+
+    <button class="add-btn" onclick="addRecord()">Add</button>
+
+</div>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<div class="pagination">
+<button onclick="prevPage()">Prev</button>
+<button onclick="nextPage()">Next</button>
+</div>
+
+<script>
+
+let records = [];
+let currentPage = 1;
+let rowsPerPage = 10;
+
+function addRecord() {
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+
+    if (!name || !age) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let id = records.length + 1;
+
+    records.push({ id, name, age });
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+
+    displayTable();
+}
+
+function displayTable() {
+
+    let tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+
+    let start = (currentPage - 1) * rowsPerPage;
+    let end = start + rowsPerPage;
+
+    let paginatedItems = records.slice(start, end);
+
+    paginatedItems.forEach(item => {
+
+        let row = tableBody.insertRow();
+
+        row.insertCell(0).innerText = item.id;
+        row.insertCell(1).innerText = item.name;
+        row.insertCell(2).innerText = item.age;
+    });
+}
+
+function nextPage() {
+    if (currentPage * rowsPerPage < records.length) {
+        currentPage++;
+        displayTable();
+    }
+}
+
+function prevPage() {
+    if (currentPage > 1) {
+        currentPage--;
+        displayTable();
+    }
+}
+
+</script>
+
+</body>
+</html>
